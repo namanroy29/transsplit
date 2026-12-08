@@ -1,0 +1,28 @@
+TRIPSPLIT GEMINI EDGE FUNCTION SETUP
+
+The HTML calls this Supabase Edge Function:
+  /functions/v1/tripsplit-ai
+
+Gemini API keys must stay on the server. Do NOT put the Gemini key into the HTML.
+
+1) Install and sign in to Supabase CLI.
+2) From this folder, link the project:
+   supabase login
+   supabase link --project-ref bxusuqakkgwndvwwlyka
+3) Add your Gemini API key as a server-side secret:
+   supabase secrets set GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+4) Deploy the function:
+   supabase functions deploy tripsplit-ai --no-verify-jwt
+
+How it works:
+- Any trip member can click "Add stop", search for a destination, preview its automatic route position and the two affected legs (Previous stop -> New stop, New stop -> Next stop), and ask Gemini to compare travel options.
+- After selecting a preferred transport plan and clicking "Add this stop", the stop is immediately added to the shared, confirmed route (no organiser approval needed) and broadcast to every member via Supabase Realtime.
+
+MAP & REALTIME SERVICES
+- Leaflet renders the interactive map.
+- OpenStreetMap provides map tiles.
+- Nominatim provides destination search and geocoding.
+- OSRM public demo routing calculates estimated driving distances, durations, and route geometry.
+- Supabase Realtime Broadcast syncs route and itinerary updates across connected trip members without refreshing.
+
+These public map services are suitable for a hackathon prototype, not a high-volume production launch. Respect provider usage policies and consider a commercial geocoding/routing provider before production.
